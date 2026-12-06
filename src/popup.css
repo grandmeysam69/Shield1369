@@ -19,6 +19,7 @@
 /* Default Light Theme */
 :root,
 html[data-theme="light"] {
+  --bg-canvas-solid: #f8fafc;
   --bg-canvas: linear-gradient(180deg, #f8fafc 0%, #eff4fa 100%);
   --bg-surface: #ffffff;
   --bg-hero: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
@@ -49,6 +50,7 @@ html[data-theme="light"] {
 
 /* Optional Dark Theme */
 html[data-theme="dark"] {
+  --bg-canvas-solid: #0b1120;
   --bg-canvas: radial-gradient(circle at top center, #132238 0%, #0b1120 65%);
   --bg-surface: #111827;
   --bg-hero: linear-gradient(180deg, rgba(23, 32, 51, 0.92) 0%, rgba(17, 24, 39, 0.95) 100%);
@@ -83,10 +85,16 @@ html[data-theme="dark"] {
   padding: 0;
 }
 
+html {
+  min-height: 100%;
+  background-color: var(--bg-canvas-solid);
+  background-image: var(--bg-canvas);
+}
+
 body {
   width: 340px;
   font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
-  background: var(--bg-canvas);
+  background: transparent;
   color: var(--text-primary);
   padding: 14px;
   -webkit-font-smoothing: antialiased;
