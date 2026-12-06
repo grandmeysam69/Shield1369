@@ -1,0 +1,68 @@
+{
+  "manifest_version": 2,
+  "name": "Shield1369",
+  "version": "2.1.0",
+  "homepage_url": "https://github.com/grandmeysam69",
+  "description": "Shield1369 — Commercial-grade Firefox ad-blocker with dedicated anti-adblock bypass adapters (Soft98, Aparat, YouTube, Varzesh3, Zoomit, Digiato, Admiral, FundingChoices) and heuristic physical DOM removal.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{9193adff-9b86-49e2-97bb-c6808a8e1c1f}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "permissions": [
+    "<all_urls>",
+    "activeTab",
+    "webRequest",
+    "webRequestBlocking",
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "src/rules.js",
+      "src/patcher.js",
+      "src/background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "css": [
+        "src/ads.css"
+      ],
+      "js": [
+        "src/rules.js",
+        "src/defuser.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_action": {
+    "default_title": "Shield1369",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  }
+}

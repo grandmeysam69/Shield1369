@@ -1,0 +1,9 @@
+# Exclude non-Firefox builds so this repository only ships the Firefox edition
+chromium-mv3/
+Deliver This/2-Chrome/
+Deliver This/3-Edge/
+Deliver This/4-Opera/
+.workbuddy-ai/
+*.log
+.DS_Store
+Thumbs.db
