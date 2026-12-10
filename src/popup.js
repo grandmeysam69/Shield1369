@@ -82,6 +82,18 @@
   let showingAbout = false;
   let lastState = null;
 
+  try {
+    if (ext.runtime && typeof ext.runtime.getManifest === "function") {
+      const m = ext.runtime.getManifest();
+      if (m && m.version) {
+        const verLabel = "v" + String(m.version).replace(/\.0$/, "");
+        document.querySelectorAll(".version-pill, .about-ver").forEach(function (el) {
+          el.textContent = verLabel;
+        });
+      }
+    }
+  } catch (_) {}
+
   function extractHost(url) {
     if (!url || !/^https?:\/\//i.test(url)) return "";
     try {
