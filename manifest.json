@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Shield1369",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "homepage_url": "https://github.com/grandmeysam69",
   "description": "Shield1369 — Commercial-grade Firefox ad-blocker with dedicated anti-adblock bypass adapters (Soft98, Aparat, YouTube, Varzesh3, Zoomit, Digiato, Admiral, FundingChoices) and heuristic physical DOM removal.",
   "browser_specific_settings": {

@@ -77,10 +77,10 @@
   }
 
   /**
-   * Injects `return;` immediately after the opening brace of the last matching
-   * function declaration preceding `anchor` within `maxLookback` characters.
+   * Injects optional `prefixCode` + `return;` immediately after the opening brace of
+   * the last matching function declaration preceding `anchor` within `maxLookback` chars.
    */
-  function neutralizeFunctionBefore(code, anchor, fnPattern, maxLookback) {
+  function neutralizeFunctionBefore(code, anchor, fnPattern, maxLookback, prefixCode) {
     const idx = code.indexOf(anchor);
     if (idx === -1) return { code: code, matched: false };
 
@@ -95,8 +95,9 @@
     if (!lastMatch) return { code: code, matched: false };
 
     const insertPos = start + lastMatch.index + lastMatch[0].length;
+    const inject = (prefixCode || "") + "return;";
     return {
-      code: code.slice(0, insertPos) + "return;" + code.slice(insertPos),
+      code: code.slice(0, insertPos) + inject + code.slice(insertPos),
       matched: true,
     };
   }
@@ -158,11 +159,14 @@
     }
 
     // 3. Startup DOM guard & MutationObserver installer (Ci).
+    // Keep Soft98's jbde class stripping (jbdedbdllf -> dbdllf, jbdedbdlls -> dbdlls)
+    // so the fallback adblock warning collapses and the download box is revealed.
     res = neutralizeFunctionBefore(
       code,
       '"nullable"',
       /function\s+\w+\s*\([^)]*\)\s*\{/,
-      260
+      260,
+      'setTimeout(function(){document.querySelectorAll(\'[class*="jbde"]\').forEach(function(e){var c=e.getAttribute("class");if(c)e.setAttribute("class",c.replace(/jbde/g,""));});},10);'
     );
     code = res.code;
     stats.Ci = res.matched;
